@@ -1,0 +1,46 @@
+/* Reseteos de UX Móvil y comportamiento nativo */
+html, body {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* Deshabilita el zoom de doble tap en iOS */
+    touch-action: manipulation; 
+}
+
+/* Manejo del área segura para iPhones con Notch/Dynamic Island */
+.safe-top {
+    padding-top: calc(1rem + env(safe-area-inset-top));
+}
+
+.safe-bottom {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+/* Transiciones fluidas entre pantallas */
+.view {
+    animation: fadeIn 0.2s ease-out forwards;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* Scroll suave in-app */
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ocultar barra de scroll visual manteniendo funcionalidad */
+.overflow-y-auto::-webkit-scrollbar {
+    display: none;
+}
+.overflow-y-auto {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
